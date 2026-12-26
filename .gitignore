@@ -1,0 +1,75 @@
+# ── Data & outputs ──────────────────────────────────────────────────────
+data/
+outputs/
+results/
+*.tsv.gz
+*.fif
+*.set
+*.edf
+
+# ── Step 05 artefacts: trained models and the in-fold selection cache ────
+05_models/models/
+05_models/fold_selection_cache/
+
+# ── Python virtual environment ───────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── Python cache ─────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Jupyter ──────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── OS & editor artifacts ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Logs & temp files ────────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+
+# ── Secrets / credentials ────────────────────────────────────────────────
+.env
+*.key
+secrets.py
+
+# Paper run (2026-10): ablation outputs and archived pre-ICA outputs
+05_models/ablation/
+05_models/_archive*/
+06_paper_analyses/logs/
+
+# Final paper run (2026-10-28): normalised Step 05 outputs, ablation, scratch
+07_calibration_norm/step05_*/
+07_calibration_norm/ablation_center/
+07_calibration_norm/_tmp_analysis/
+08_inner_k/step05_*/
+
+# Unnormalised Step 05 run (2026-10-20): figures and splits are run outputs, not code
+05_models/figures/
+05_models/splits/
+
+# Claude Code local settings
+.claude/
+
+# Per-participant quality-control outputs
+00_transform_BIDS/clock_qc_*.tsv
+00_transform_BIDS/validation_report.tsv
+01_audit_data_quality/eyetracking/qc_report.csv
+01_audit_data_quality/eyetracking/qc_dashboard.html

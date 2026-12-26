@@ -1,0 +1,24 @@
+# Pinned to the environment in which Step 03 output was verified to reproduce
+# byte-exactly (see AUDIT.md, I8/R1).  Python 3.11.9.
+#
+# The previous unpinned form (numpy>=1.24, ...) was a data-integrity hazard:
+# np.trapz was REMOVED in numpy 2.0, and the pre-shim features_eeg._bandpower
+# called it inside a try/except that substitutes zeros for the band powers on
+# failure.  Under an unpinned upgrade that turns a library removal into
+# plausible-looking zeros with no NaN and no error.  Pin exactly.
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.17.1
+mne==1.12.1
+mne-bids==0.18.0
+scikit-learn==1.8.0
+xgboost==3.2.0
+matplotlib==3.10.8
+joblib==1.5.3
+tqdm==4.67.3
+# Step 02 ocular ICA.  ICLabel runs on the first available backend, torch
+# before onnxruntime; the verified environment used torch 2.12.1.
+mne-icalabel==0.8.1
+python-picard==0.8.1
+# Step 00 BIDS conversion: mne-bids writes BrainVision through pybv
+pybv==0.7.6
